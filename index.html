@@ -590,6 +590,96 @@ footer {
   color: #C6C1B8;
 }
 
+	  
+/* BEFORE AND AFTER PHOTO SLIDER */
+
+.before-after {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #171717;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.comparison-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.comparison-before {
+  clip-path: inset(0 calc(100% - var(--position, 50%)) 0 0);
+}
+
+.comparison-label {
+  position: absolute;
+  top: 12px;
+  padding: 6px 10px;
+  background: #171717;
+  color: #C6A04A;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  z-index: 2;
+}
+
+.comparison-label-before {
+  left: 12px;
+}
+
+.comparison-label-after {
+  right: 12px;
+}
+
+.comparison-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--position, 50%);
+  width: 3px;
+  background: #C6A04A;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.comparison-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #171717;
+  border-radius: 50%;
+  background: #C6A04A;
+  color: #171717;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+  transform: translate(-50%, -50%);
+}
+
+.comparison-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+  touch-action: pan-y;
+}
+
   </style>
 </head>
 
@@ -720,14 +810,42 @@ footer {
 
       <div class="projects">
 
-        <article class="project-card">
-          <div class="project-image project-one"
-            role="img" aria-label="Example home renovation"></div>
-          <div class="project-description">
-            <h3>Home Renovations</h3>
-            <p>placeholder</p>
-          </div>
-        </article>
+
+<article class="project-card">
+  <div class="before-after" data-before-after style="--position:50%">
+
+    <img
+      src="/images/bathroom-after.webp"
+      alt="Completed bathroom renovation"
+      class="comparison-photo comparison-after">
+
+    <img
+      src="/images/bathroom-before.webp"
+      alt="Bathroom before renovation"
+      class="comparison-photo comparison-before">
+
+    <span class="comparison-label comparison-label-before">BEFORE</span>
+    <span class="comparison-label comparison-label-after">AFTER</span>
+
+    <div class="comparison-divider">
+      <span class="comparison-handle">↔</span>
+    </div>
+
+    <input
+      class="comparison-range"
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label="Slide to compare bathroom before and after">
+  </div>
+
+  <div class="project-description">
+    <h3>Bathroom Renovation</h3>
+    <p>Bathroom refurbishment and modern finishing.</p>
+  </div>
+</article>
+
 
         <article class="project-card">
           <div class="project-image project-two"
@@ -750,7 +868,6 @@ footer {
       </div>
 
 
-      </p>
     </div>
   </section>
 
@@ -913,6 +1030,23 @@ footer {
       "?subject=" + subject +
       "&body=" + body;
   });
+// BEFORE AND AFTER SLIDER
+
+document.querySelectorAll("[data-before-after]").forEach((comparison) => {
+  const range = comparison.querySelector(".comparison-range");
+
+  if (!range) return;
+
+  const updateComparison = () => {
+    comparison.style.setProperty(
+      "--position",
+      range.value + "%"
+    );
+  };
+
+  range.addEventListener("input", updateComparison);
+  updateComparison();
+});
 </script>
 
 </body>
