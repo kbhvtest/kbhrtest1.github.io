@@ -680,6 +680,15 @@ footer {
   touch-action: pan-y;
 }
 
+  /* PATIO SLIDER - TIGHTER CROP */
+
+.before-after-deck {
+  aspect-ratio: 3 / 2;
+}
+
+.before-after-deck .comparison-photo {
+  object-position: center 35%;
+}
   </style>
 </head>
 
@@ -847,14 +856,49 @@ footer {
 </article>
 
 
-        <article class="project-card">
-          <div class="project-image project-two"
-            role="img" url="https://cdn.discordapp.com/attachments/370617321259270144/1562708455092002846/IMG-20261021-WA0005.jpg?ex=6adaf929&is=6ad9a7a9&hm=785fcf7218f2d01aa8dd83e72ea7fda792772ce5890712d0359390fcca8337c4&"></div>
-          <div class="project-description">
-            <h3>Interior Improvements</h3>
-            <p>Tiling. placeholdertxt</p>
-          </div>
-        </article>
+
+<article class="project-card">
+  <div class="before-after before-after-deck"
+       data-before-after
+       style="--position:50%">
+
+    <img
+      src="/images/deck-after-cleaned.webp"
+      alt="Completed patio decking and pergola"
+      class="comparison-photo comparison-after">
+
+    <img
+      src="/images/deck-before-weathered.webp"
+      alt="Illustrative earlier condition of the patio"
+      class="comparison-photo comparison-before">
+
+    <span class="comparison-label comparison-label-before">
+      ILLUSTRATIVE BEFORE
+    </span>
+
+    <span class="comparison-label comparison-label-after">
+      AFTER
+    </span>
+
+    <div class="comparison-divider">
+      <span class="comparison-handle">↔</span>
+    </div>
+
+    <input
+      class="comparison-range"
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label="Slide to compare patio before and after">
+  </div>
+
+  <div class="project-description">
+    <h3>Patio & Decking Renovation</h3>
+    <p>Outdoor decking, pergola and raised planter improvements.</p>
+  </div>
+</article>
+
 
         <article class="project-card">
           <div class="project-image project-three"
