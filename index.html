@@ -968,7 +968,9 @@ footer {
         </div>
       </div>
 
-      <form id="quoteForm">
+      <form id="quoteForm"
+      action="https://formspree.io/f/meakdlzr"
+      method="POST">
 
         <div class="form-field">
           <label for="name">Your Name *</label>
@@ -1015,10 +1017,10 @@ footer {
         </div>
 
         <div class="full-width">
-          <button type="submit" class="button">Prepare Quote Enquiry</button>
+          <button type="submit" class="button">Send Quote Enquiry</button>
           <p class="form-note">
-            This opens your email app with your enquiry filled in.
-            It won't send the email automatically.
+            Your enquiry will be sent directly to KB Home Renovations.
+            We usually respond within 1 working day.
           </p>
         </div>
 
@@ -1040,33 +1042,7 @@ footer {
   document.getElementById("year").textContent =
     new Date().getFullYear();
 
-  document.getElementById("quoteForm").addEventListener("submit", function(event) {
-    event.preventDefault();
 
-    // IMPORTANT: Replace this placeholder with your real business email.
-    const businessEmail = "info@kbhomerenovations.ie";
-
-    const form = new FormData(this);
-
-    const subject = encodeURIComponent(
-      "Quote Enquiry - KB Home Renovations"
-    );
-
-    const body = encodeURIComponent(
-      "New quote enquiry for KB Home Renovations\n\n" +
-      "Name: " + form.get("name") + "\n" +
-      "Phone: " + (form.get("phone") || "Not provided") + "\n" +
-      "Email: " + form.get("email") + "\n" +
-      "Location: " + (form.get("area") || "Not provided") + "\n" +
-      "Service: " + form.get("service") + "\n\n" +
-      "Project details:\n" + form.get("details")
-    );
-
-    window.location.href =
-      "mailto:" + businessEmail +
-      "?subject=" + subject +
-      "&body=" + body;
-  });
 // BEFORE AND AFTER SLIDER
 
 document.querySelectorAll("[data-before-after]").forEach((comparison) => {
